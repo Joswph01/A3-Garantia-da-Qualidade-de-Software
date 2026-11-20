@@ -1,0 +1,30 @@
+name: Deploy (dev)
+on:
+    push:
+        branches: [dev]
+
+jobs:
+    smoke-test:
+        runs-on: self-hosted
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Subir container de teste
+              run: docker compose -p ${{ vars.PROJECT_NAME }}-dev up -d --build --wait --wait-timeout 60
+              env:
+                  PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+                  DB_PASS: ${{ secrets.DB_PASS }}
+                  CONTAINER_NAME: ${{ vars.PROJECT_NAME }}-api-dev
+
+            - name: Mostrar logs (só roda se o passo anterior falhar)
+              if: failure()
+              run: docker compose -p ${{ vars.PROJECT_NAME }}-dev logs
+              env:
+                  PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+
+            - name: Derrubar o container de teste (sempre roda)
+              if: always()
+              run: docker compose -p ${{ vars.PROJECT_NAME }}-dev down
+              env:
+                  PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+                  CONTAINER_NAME: ${{ vars.PROJECT_NAME }}-api-dev

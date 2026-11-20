@@ -1,0 +1,14 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  compose-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+        env:
+          PROJECT_NAME: validate-only

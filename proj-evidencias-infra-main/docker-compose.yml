@@ -1,0 +1,35 @@
+services:
+  db:
+    build: .
+    container_name: ${PROJECT_NAME}-db
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      POSTGRES_USER: ${PROJECT_NAME}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${PROJECT_NAME}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PROJECT_NAME} -d ${PROJECT_NAME}"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - default
+
+networks:
+  default:
+    name: ${PROJECT_NAME}_net
+  fadconecta_net:
+    external: true
+
+volumes:
+  pg_data:
+    name: ${PROJECT_NAME}_pg_data

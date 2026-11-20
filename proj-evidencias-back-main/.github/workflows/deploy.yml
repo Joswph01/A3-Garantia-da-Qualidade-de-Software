@@ -1,0 +1,16 @@
+name: Deploy
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+        steps:
+            - uses: actions/checkout@v4
+            - run: docker compose -p ${{ vars.PROJECT_NAME }} up -d --build --wait --wait-timeout 60
+              env:
+                  PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+                  DB_PASS: ${{ secrets.DB_PASS }}
+                  CONTAINER_NAME: ${{ vars.PROJECT_NAME }}-api

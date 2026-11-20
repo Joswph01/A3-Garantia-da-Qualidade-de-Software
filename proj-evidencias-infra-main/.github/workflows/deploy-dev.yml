@@ -1,0 +1,33 @@
+name: Deploy (dev)
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  smoke-test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir e validar (falha se nao ficar healthy em 60s)
+      - run: docker compose -p ${{ vars.PROJECT_NAME }} up -d --build --wait --wait-timeout 60
+      - env:
+          PROJECT_NAME: ${{ vars.PROJECT_NAME }}-dev
+          DB_PASS: ${{ secrets.DB_PASS }}
+
+      - name: Aplicar migrations
+        run: ./scripts/migrate.sh
+        env:
+          PROJECT_NAME: ${{ vars.PROJECT_NAME }}-dev
+
+      - name: Mostrar logs (só roda se o passo anterior falhar)
+        if: failure()
+        run: docker compose -p ${{ vars.PROJECT_NAME }}-dev logs
+        env:
+          PROJECT_NAME: ${{ vars.PROJECT_NAME }}-dev
+
+      - name: Derrubar a stack de teste (sempre roda)
+        if: always()
+        run: docker compose -p ${{ vars.PROJECT_NAME }}-dev down -v
+        env:
+          PROJECT_NAME: ${{ vars.PROJECT_NAME }}-dev
