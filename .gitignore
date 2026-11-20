@@ -1,0 +1,24 @@
+# Dependências (pastas enormes, cada um baixa no próprio computador)
+node_modules/
+vendor/
+
+# Arquivos gerados automaticamente pelo frontend
+.next/
+out/
+build/
+dist/
+
+# Senhas e configurações secretas
+.env
+.env.*
+!.env.example
+
+# Resultados dos testes (gerados toda vez que os testes rodam)
+coverage/
+playwright-report/
+test-results/
+
+# Lixo do sistema e registros
+*.log
+Thumbs.db
+.DS_Store
