@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import org.example.Config;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +13,14 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 
+/**
+ * Página de CADASTRO DE EVENTOS do Evidencias (autor: Arthur Joseph).
+ *
+ * "Mapa" do formulário de eventos: sabe onde ficam os campos
+ * (nome, data, horário, local, professores...) e como preenchê-los.
+ * Cada método devolve a própria página, permitindo encadear as ações:
+ * page.informarNome(...).informarData(...).clicarSalvarEvento()
+ */
 public class CadastroEventoPage extends BasePage {
 
     private final WebDriverWait wait;
@@ -63,11 +72,11 @@ public class CadastroEventoPage extends BasePage {
 
     public CadastroEventoPage(WebDriver driver) {
         super(driver);
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(Config.ESPERA_SEGUNDOS));
     }
 
     public CadastroEventoPage irParaEventos() {
-        driver.get("http://localhost:3000/eventos");
+        driver.get(Config.URL_SITE + "eventos");
         PageFactory.initElements(driver, this);
         wait.until(ExpectedConditions.visibilityOf(txtNome));
         return this;
