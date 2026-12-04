@@ -22,3 +22,13 @@ test-results/
 *.log
 Thumbs.db
 .DS_Store
+
+# Maven: pasta gerada quando o projeto é compilado
+target/
+
+# Configurações pessoais do IntelliJ (cada um tem as suas)
+.idea/
+*.iml
+
+# Usuário e senha usados nos testes (NUNCA enviar para o GitHub)
+credenciais.properties
